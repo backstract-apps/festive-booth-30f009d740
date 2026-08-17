@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: festive-booth-30f009d740-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /eu-central-1-backstractelb-936dc3-coll-23972464ba104f019c81112fd4196b10/ # e.g. /infallible-naveen-... festive-booth-30f009d740/
+  scaleTargetRef:
+    name: festive-booth-30f009d740-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: festive-booth-30f009d740-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
